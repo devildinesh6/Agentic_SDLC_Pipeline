@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+# Create a non-root user — generated code should never run as root
+RUN useradd -m -u 1000 sandboxuser
+
+WORKDIR /sandbox
+
+# Keep pip quiet and avoid caching bloat
+ENV PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+USER sandboxuser
+
+CMD ["python3"]
